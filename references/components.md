@@ -1,5 +1,7 @@
-# 14 Animation Primitives
-1. KineticWordReveal | 2. HeadlineBanner | 3. SlideTransitionText | 4. CameraZoomPunch
-5. KeywordHighlight | 6. AnimatedUnderline | 7. CalloutArrow | 8. CalloutBox
-9. DateLocationLabel | 10. StatCounter | 11. ProgressBarStat | 12. EditorialCard
-13. ChapterIndex | 14. GlassTitle
+# MotionType AI — Component Library
+1. CreatorNameTitle (Yellow italic 3D lower-third name pop)
+2. ImpactIntertitle (Full-screen radial burst chapter title)
+3. SplitShoulderText (Left/Right split typography flanking the speaker)
+4. VsComparison (Side-by-side color-coded VS comparison pills)
+5. OutroCredit (Clean black end-slate credit card)
+6. KineticWordReveal | 7. StatCounter | 8. GlassTitle | 9. DateLocationLabel | 10. EditorialCard
