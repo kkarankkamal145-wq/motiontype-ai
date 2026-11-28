@@ -1,17 +1,25 @@
 import React from "react";
-import { AbsoluteFill, Composition, OffthreadVideo, staticFile } from "remotion";
+import { AbsoluteFill, Composition, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { MotionOverlayItem, TimelineEvent } from "./MotionOverlays";
 
 type CompProps = { videoSrc: string; preset: string; events: TimelineEvent[]; durationInFrames: number; width: number; height: number; fps: number };
 
-const MainComposition: React.FC<CompProps> = ({ videoSrc, preset, events }) => (
-  <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    {videoSrc ? <OffthreadVideo src={staticFile(videoSrc)} /> : null}
-    {events.map((evt) => (
-      <MotionOverlayItem key={evt.id} event={evt} preset={preset} />
-    ))}
-  </AbsoluteFill>
-);
+const MainComposition: React.FC<CompProps> = ({ videoSrc, preset, events }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const subtleZoom = interpolate(frame, [0, durationInFrames], [1.0, 1.05], { extrapolateRight: "clamp" });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
+      <AbsoluteFill style={{ transform: `scale(${subtleZoom})` }}>
+        {videoSrc ? <OffthreadVideo src={staticFile(videoSrc)} /> : null}
+      </AbsoluteFill>
+      {events.map((evt) => (
+        <MotionOverlayItem key={evt.id} event={evt} preset={preset} />
+      ))}
+    </AbsoluteFill>
+  );
+};
 
 export const RemotionRoot: React.FC = () => (
   <Composition
